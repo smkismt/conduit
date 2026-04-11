@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    command: bundle exec rails server -b '0.0.0.0'
+    volumes:
+      - .:/app
+      - bundle:/bundle
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+    environment:
+      LANG: C.UTF-8
+      BUNDLE_PATH: /bundle
+      DATABASE_HOST: db
+      DATABASE_NAME: app_development
+      DATABASE_USER: postgres_user
+      DATABASE_PASSWORD: postgres_password
+
+  db:
+    image: postgres:17.9-trixie
+    environment:
+      POSTGRES_DB: app_development
+      POSTGRES_USER: postgres_user
+      POSTGRES_PASSWORD: postgres_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  bundle:
+  postgres_data:
