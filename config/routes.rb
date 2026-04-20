@@ -1,19 +1,15 @@
 Rails.application.routes.draw do
   root "articles#index"
-  get "articles/index"
-  get "articles/new"
-  get "articles/edit"
-  get "articles/show"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # resources :articles
+  # 手動で記載する場合、/:idは、なんでもマッチするので固定ルーティングを先に書かないとマッチしてしまう。
+  get "articles", to: "articles#index", as: "articles"
+  get "articles/new", as: "new_article"
+  get "articles/:id", to: "articles#show", as: "article"
+  get "articles/:id/edit", to: "articles#edit", as: "edit_article"
+  post "articles", to: "articles#create", as: nil
+  patch "articles/:id", to: "articles#update", as: nil
+  put "articles/:id", to: "articles#update", as: nil
+  delete "articles/:id", to: "articles#destroy", as: nil
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end
