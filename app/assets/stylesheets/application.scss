@@ -1,2 +1,11 @@
 // Sassy
 @use "conduit/style";
+
+a,
+a:hover {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}

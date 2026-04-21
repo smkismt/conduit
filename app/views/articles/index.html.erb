@@ -20,65 +20,29 @@
           </ul>
         </div>
 
-        <div class="article-preview">
-          <div class="article-meta">
-            <!--
-            <a href="/profile/eric-simons"><img src="http://i.imgur.com/Qr71crq.jpg"/></a>
-            -->
-            <div class="info">
-              <a href="/profile/eric-simons" class="author">Eric Simons</a>
-              <span class="date">January 20th</span>
+        <% if @articles.any? %>
+          <% @articles.each do |article| %>
+            <div class="article-preview border-top mb-4">
+              <%= link_to article_path(article), class: "text-muted" do %>
+                <h1 class="mt-5 text-dark"><%= article.title %></h1>
+                <p><%= article.description %></p>
+                <div class="d-flex align-items-center justify-content-between">
+                  <span>Read more...</span>
+                  <ul class=" tag-list d-flex mb-0">
+                    <li class="badge badge-pill border mr-1"><%= article.tag_list %></li>
+                  </ul>
+                </div>
+              <% end %>
             </div>
-            <button class="btn btn-outline-primary btn-sm pull-xs-right">
-              <i class="ion-heart"></i>
-              29
-            </button>
+          <% end %>
+        <% else %>
+          <div class="article-preview border-top mb-4">
+            <p>記事の投稿がまだありません。</p>
           </div>
-          <a href="/article/how-to-build-webapps-that-scale" class="preview-link">
-            <h1>How to build webapps that scale</h1>
-            <p>This is the description for the post.</p>
-            <span>Read more...</span>
-            <ul class="tag-list">
-              <li class="tag-default tag-pill tag-outline">realworld</li>
-              <li class="tag-default tag-pill tag-outline">implementations</li>
-            </ul>
-          </a>
-        </div>
-
-        <div class="article-preview">
-          <div class="article-meta">
-            <!--
-            <a href="/profile/albert-pai"><img src="http://i.imgur.com/N4VcUeJ.jpg"/></a>
-            -->
-            <div class="info">
-              <a href="/profile/albert-pai" class="author">Albert Pai</a>
-              <span class="date">January 20th</span>
-            </div>
-            <button class="btn btn-outline-primary btn-sm pull-xs-right">
-              <i class="ion-heart"></i>
-              32
-            </button>
-          </div>
-          <a href="/article/the-song-you" class="preview-link">
-            <h1>The song you won't ever stop singing. No matter how hard you
-              try.</h1>
-            <p>This is the description for the post.</p>
-            <span>Read more...</span>
-            <ul class="tag-list">
-              <li class="tag-default tag-pill tag-outline">realworld</li>
-              <li class="tag-default tag-pill tag-outline">implementations</li>
-            </ul>
-          </a>
-        </div>
-
-        <ul class="pagination">
-          <li class="page-item active">
-            <a class="page-link" href="">1</a>
-          </li>
-          <li class="page-item">
-            <a class="page-link" href="">2</a>
-          </li>
-        </ul>
+        <% end %>
+        <%= link_to "Create",
+        new_article_path,
+        class: "btn btn-lg pull-xs-right btn-primary" %>
       </div>
 
       <div class="col-md-3">
@@ -86,14 +50,14 @@
           <p>Popular Tags</p>
 
           <div class="tag-list">
-            <a href="" class="tag-pill tag-default">programming</a>
-            <a href="" class="tag-pill tag-default">javascript</a>
-            <a href="" class="tag-pill tag-default">emberjs</a>
-            <a href="" class="tag-pill tag-default">angularjs</a>
-            <a href="" class="tag-pill tag-default">react</a>
-            <a href="" class="tag-pill tag-default">mean</a>
-            <a href="" class="tag-pill tag-default">node</a>
-            <a href="" class="tag-pill tag-default">rails</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">programming</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">javascript</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">emberjs</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">angularjs</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">react</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">mean</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">node</a>
+            <a href="" class="tag-pill tag-default badge badge-pill badge-secondary">rails</a>
           </div>
         </div>
       </div>
